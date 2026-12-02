@@ -5,7 +5,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-GOODREADS_USER_ID = "28031214-valerio"  
+GOODREADS_USER_ID = "28031214-valerio-rizzi"  
 GOODREADS_SHELF = "read"
 OUT_PATH = Path("_data/books.json")
 
