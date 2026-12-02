@@ -5,7 +5,6 @@
 </style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://valeriorizzi.github.io/books/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
   </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Valerio</span> Rizzi </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item active"> <a class="nav-link" href="/books/">bookshelf <span class="sr-only">(current)</span> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">bookshelf</h1> <p class="post-description"></p> </header> <article> <style>
-  /* Pointer (hand) cursor for all buttons and interactive controls */
   .btn,
   .btn-group .btn,
   #goodreads-controls button,
@@ -13,7 +12,6 @@
     cursor: pointer !important;
   }
 
-  /* Title styling with strict 2-line clamp and fixed height to prevent layout breaks */
   .book-card-title {
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -23,30 +21,208 @@
     word-break: break-word;
     font-size: 0.82rem;
     line-height: 1.25;
-    height: 2.5em; /* Fixed height for 2 lines to align cards perfectly */
+    height: 2.5em;
   }
-</style> <div class="goodreads-shelf mb-5"> <div id="goodreads-recent" class="row"></div> <div class="mt-4 pt-3 border-top text-center" id="goodreads-controls-wrapper"> <details class="d-inline-block"> <summary class="btn btn-sm btn-outline-secondary">Change view</summary> <div id="goodreads-controls" class="d-flex flex-wrap align-items-center justify-content-center mt-3"> <div class="btn-group btn-group-sm mr-2 mb-1" role="group" aria-label="Sort Order"> <button type="button" class="btn btn-outline-secondary" id="btn-recent">Most Recent</button> <button type="button" class="btn btn-outline-secondary active" id="btn-random">Random</button> </div> <div class="btn-group btn-group-sm mb-1" role="group" aria-label="Rating Filter"> <button type="button" class="btn btn-outline-secondary active" id="btn-all-stars">All Books</button> <button type="button" class="btn btn-outline-secondary" id="btn-5-stars">★ 5 Stars Only</button> </div> </div> </details> </div> </div> <script>
-document.addEventListener("DOMContentLoaded", function() {
-  // Load local JSON dataset generated by GitHub Action
-  const cachedItems = [];
-  
-  // Default Configurations
-  let currentMode = "random";  // "random" or "recent"
-  let onlyFiveStars = false;   // false for all read books, true to filter 5 stars
-  const MAX_BOOKS = 12;
+</style> <div class="goodreads-shelf mb-5"> <div id="goodreads-recent" class="row"></div> <div class="mt-4 pt-3 border-top text-center" id="goodreads-controls-wrapper"> <details class="d-inline-block"> <summary class="btn btn-sm btn-outline-secondary">Change view</summary> <div id="goodreads-controls" class="d-flex flex-wrap align-items-center justify-content-center mt-3"> <div class="btn-group btn-group-sm mr-2 mb-1" role="group" aria-label="Sort Order"> <button type="button" class="btn btn-outline-secondary" id="btn-recent">Most Recent</button> <button type="button" class="btn btn-outline-secondary active" id="btn-random">Random</button> </div> <div class="btn-group btn-group-sm mb-1" role="group" aria-label="Rating Filter"> <button type="button" class="btn btn-outline-secondary active" id="btn-all-stars">All Books</button> <button type="button" class="btn btn-outline-secondary" id="btn-5-stars">★ 5 Stars Only</button> </div> </div> </details> </div> </div> <script id="books-data" type="application/json">[]</script> <script>
+document.addEventListener("DOMContentLoaded", function () {
+  var cachedItems = [];
+  try {
+    var dataEl = document.getElementById("books-data");
+    var parsed = dataEl ? JSON.parse(dataEl.textContent) : [];
+    if (Array.isArray(parsed)) {
+      cachedItems = parsed;
+    }
+  } catch (err) {
+    console.error("Failed to parse books-data JSON:", err);
+  }
+
+  var currentMode = "random";
+  var onlyFiveStars = false;
+  var MAX_BOOKS = 12;
+
+  function createMetaRow(labelText, valueNodeOrText) {
+    var li = document.createElement("li");
+    li.className = "d-flex justify-content-between py-0";
+
+    var label = document.createElement("span");
+    label.className = "text-muted";
+    label.textContent = labelText;
+
+    var value = document.createElement("span");
+    if (typeof valueNodeOrText === "string") {
+      value.textContent = valueNodeOrText;
+    } else {
+      value.appendChild(valueNodeOrText);
+    }
+
+    li.appendChild(label);
+    li.appendChild(value);
+    return li;
+  }
+
+  function buildBookCard(item) {
+    var rawTitle = item.title || "Untitled";
+    var title = rawTitle.replace(/\s*\([^)]*\)/g, "").trim();
+    if (title.length > 35) {
+      title = title.substring(0, 35).trim() + "\u2026";
+    }
+
+    var link = item.link || "#";
+    var author = item.author || "Unknown Author";
+    var published = item.published ? String(item.published) : "";
+    var avgRating = item.avgRating ? String(item.avgRating) : "";
+    var myRatingVal = item.userRating || item.rating;
+    var dateAdded = item.dateAdded || "";
+
+    var rawCoverUrl = item.coverUrl || "";
+    var hiResCoverUrl = rawCoverUrl
+      .replace(/\._S[YX]\d+_\./g, ".")
+      .replace(/\._S[YX]\d+_/g, "");
+    var isNoPhoto = !rawCoverUrl || rawCoverUrl.indexOf("nophoto") !== -1;
+
+    var formattedDate = "";
+    if (dateAdded) {
+      var d = new Date(dateAdded);
+      if (!isNaN(d.getTime())) {
+        formattedDate = d.toLocaleDateString("en-GB", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        });
+      }
+    }
+
+    var col = document.createElement("div");
+    col.className = "col-md-6 mb-3";
+
+    var card = document.createElement("div");
+    card.className = "card h-100 shadow-sm border p-2";
+
+    var row = document.createElement("div");
+    row.className = "row no-gutters align-items-center flex-nowrap h-100";
+
+    /* Cover column */
+    var coverCol = document.createElement("div");
+    coverCol.className = "col-4 text-center pr-1 flex-shrink-0";
+
+    var coverLink = document.createElement("a");
+    coverLink.href = link;
+    coverLink.target = "_blank";
+    coverLink.rel = "noopener noreferrer";
+    coverLink.className = "d-block p-1";
+
+    if (!isNoPhoto) {
+      var img = document.createElement("img");
+      img.src = hiResCoverUrl;
+      img.className = "img-fluid rounded";
+      img.alt = title;
+      img.loading = "lazy";
+      img.style.maxHeight = "145px";
+      img.style.objectFit = "contain";
+      img.onerror = function () {
+        if (this.src !== rawCoverUrl) {
+          this.src = rawCoverUrl;
+        }
+      };
+      coverLink.appendChild(img);
+    } else {
+      var noCover = document.createElement("div");
+      noCover.className = "p-2 bg-light rounded text-muted extra-small border";
+      noCover.textContent = "No Cover";
+      coverLink.appendChild(noCover);
+    }
+    coverCol.appendChild(coverLink);
+
+    /* Info column */
+    var infoCol = document.createElement("div");
+    infoCol.className = "col-8 pl-2 pr-2";
+    infoCol.style.minWidth = "0";
+
+    var cardBody = document.createElement("div");
+    cardBody.className = "card-body p-0 d-flex flex-column justify-content-between h-100";
+
+    var headerBox = document.createElement("div");
+
+    var h6 = document.createElement("h6");
+    h6.className = "card-title font-weight-bold mb-1 book-card-title";
+    h6.title = rawTitle;
+    h6.textContent = title;
+
+    var authorP = document.createElement("p");
+    authorP.className = "text-secondary mb-2";
+    authorP.style.fontSize = "0.75rem";
+    authorP.style.display = "-webkit-box";
+    authorP.style.webkitLineClamp = "1";
+    authorP.style.webkitBoxOrient = "vertical";
+    authorP.style.overflow = "hidden";
+    authorP.style.textOverflow = "ellipsis";
+    authorP.appendChild(document.createTextNode("by "));
+    var authorStrong = document.createElement("strong");
+    authorStrong.textContent = author;
+    authorP.appendChild(authorStrong);
+
+    headerBox.appendChild(h6);
+    headerBox.appendChild(authorP);
+
+    var metaList = document.createElement("ul");
+    metaList.className = "list-unstyled border-top pt-1 mb-0";
+    metaList.style.fontSize = "0.72rem";
+
+    if (published) {
+      metaList.appendChild(createMetaRow("Published:", published));
+    }
+    if (avgRating) {
+      metaList.appendChild(createMetaRow("Avg Rating:", avgRating + " / 5"));
+    }
+    if (formattedDate) {
+      metaList.appendChild(createMetaRow("Added:", formattedDate));
+    }
+
+    var ratingSpan = document.createDocumentFragment();
+    var stars = parseInt(myRatingVal, 10);
+    if (!isNaN(stars) && stars > 0) {
+      var filled = document.createElement("span");
+      filled.className = "text-warning";
+      filled.textContent = "\u2605".repeat(Math.min(stars, 5));
+      var empty = document.createElement("span");
+      empty.className = "text-muted";
+      empty.textContent = "\u2606".repeat(Math.max(5 - stars, 0));
+      ratingSpan.appendChild(filled);
+      ratingSpan.appendChild(empty);
+    } else {
+      var unrated = document.createElement("span");
+      unrated.className = "text-muted";
+      unrated.textContent = "Not rated";
+      ratingSpan.appendChild(unrated);
+    }
+    metaList.appendChild(createMetaRow("My Rating:", ratingSpan));
+
+    cardBody.appendChild(headerBox);
+    cardBody.appendChild(metaList);
+    infoCol.appendChild(cardBody);
+
+    row.appendChild(coverCol);
+    row.appendChild(infoCol);
+    card.appendChild(row);
+    col.appendChild(card);
+
+    return col;
+  }
 
   function renderBooks() {
-    const container = document.getElementById("goodreads-recent");
+    var container = document.getElementById("goodreads-recent");
+    if (!container) return;
+    container.innerHTML = "";
+
     if (!cachedItems || cachedItems.length === 0) {
       container.innerHTML = "<div class='col-12'><p class='text-muted small'>No books found in the local library.</p></div>";
       return;
     }
 
-    // 1. Filter by 5-star rating if enabled
-    let filtered = cachedItems.slice();
+    var filtered = cachedItems.slice();
     if (onlyFiveStars) {
-      filtered = filtered.filter(item => {
-        const rating = parseInt(item.userRating || item.rating || "0", 10);
+      filtered = filtered.filter(function (item) {
+        var rating = parseInt(item.userRating || item.rating || "0", 10);
         return rating === 5;
       });
     }
@@ -56,106 +232,42 @@ document.addEventListener("DOMContentLoaded", function() {
       return;
     }
 
-    // 2. Sort or Shuffle
     if (currentMode === "recent") {
-      filtered.sort((a, b) => {
-        const dateA = new Date(a.dateAdded || 0);
-        const dateB = new Date(b.dateAdded || 0);
-        return dateB - dateA; // Descending order (newest first)
+      filtered.sort(function (a, b) {
+        var dateA = new Date(a.dateAdded || 0);
+        var dateB = new Date(b.dateAdded || 0);
+        return dateB - dateA;
       });
-    } else if (currentMode === "random") {
-      for (let i = filtered.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+    } else {
+      for (var i = filtered.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = filtered[i];
+        filtered[i] = filtered[j];
+        filtered[j] = tmp;
       }
     }
 
-    // 3. Slice to MAX_BOOKS
-    const displayBooks = filtered.slice(0, MAX_BOOKS);
-
-    container.innerHTML = displayBooks.map(item => {
-      const rawTitle = item.title || "Untitled";
-      
-      // Strip parenthetical series metadata
-      let title = rawTitle.replace(/\s*\([^)]*\)/g, "").trim();
-      
-      const MAX_TITLE_LEN = 35;
-      if (title.length > MAX_TITLE_LEN) {
-        title = title.substring(0, MAX_TITLE_LEN).trim() + "…";
-      }
-
-      const link = item.link || "#";
-      const author = item.author || "Unknown Author";
-      const published = item.published;
-      const avgRating = item.avgRating;
-      const myRatingVal = item.userRating || item.rating;
-      const dateAdded = item.dateAdded;
-
-      let coverUrl = item.coverUrl || "";
-      coverUrl = coverUrl.replace(/\._S[YX]\d+_\./g, '.').replace(/\._S[YX]\d+_/g, '');
-      const isNoPhoto = !coverUrl || coverUrl.includes("nophoto");
-
-      let formattedDate = "";
-      if (dateAdded) {
-        const d = new Date(dateAdded);
-        if (!isNaN(d.getTime())) {
-          formattedDate = d.toLocaleDateString('en-GB', { year: 'numeric', month: '2-digit', day: '2-digit' });
-        }
-      }
-
-      let myRatingHtml = '<span class="text-muted">Not rated</span>';
-      const stars = parseInt(myRatingVal, 10);
-      if (!isNaN(stars) && stars > 0) {
-        myRatingHtml = `<span class="text-warning">${'★'.repeat(stars)}</span><span class="text-muted">${'☆'.repeat(5 - stars)}</span>`;
-      }
-
-      return `
-        <div class="col-md-6 mb-3">
-          <div class="card h-100 shadow-sm border p-2">
-            <div class="row no-gutters align-items-center flex-nowrap h-100">
-              <div class="col-4 text-center pr-1 flex-shrink-0">
-                <a href="${link}" target="_blank" rel="noopener noreferrer" class="d-block p-1">
-                  ${!isNoPhoto 
-                    ? `<img src="${coverUrl}" class="img-fluid rounded" alt="${title}" style="max-height: 145px; object-fit: contain;">` 
-                    : `<div class="p-2 bg-light rounded text-muted extra-small border">No Cover</div>`}
-                </a>
-              </div>
-              <div class="col-8 pl-2 pr-2" style="min-width: 0;">
-                <div class="card-body p-0 d-flex flex-column justify-content-between h-100">
-                  <div>
-                    <h6 class="card-title font-weight-bold mb-1 book-card-title" title="${rawTitle}">${title}</h6>
-                    <p class="text-secondary mb-2" style="font-size: 0.75rem; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis;">by <strong>${author}</strong></p>
-                  </div>
-
-                  <ul class="list-unstyled border-top pt-1 mb-0" style="font-size: 0.72rem;">
-                    ${published ? `<li class="d-flex justify-content-between py-0"><span class="text-muted">Published:</span> <span>${published}</span></li>` : ''}
-                    ${avgRating ? `<li class="d-flex justify-content-between py-0"><span class="text-muted">Avg Rating:</span> <span>${avgRating} / 5</span></li>` : ''}
-                    ${formattedDate ? `<li class="d-flex justify-content-between py-0"><span class="text-muted">Added:</span> <span>${formattedDate}</span></li>` : ''}
-                    <li class="d-flex justify-content-between py-0"><span class="text-muted">My Rating:</span> <span>${myRatingHtml}</span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
+    var displayBooks = filtered.slice(0, MAX_BOOKS);
+    var frag = document.createDocumentFragment();
+    displayBooks.forEach(function (item) {
+      frag.appendChild(buildBookCard(item));
+    });
+    container.appendChild(frag);
   }
 
-  // Bind Control Buttons
-  const btnRecent = document.getElementById("btn-recent");
-  const btnRandom = document.getElementById("btn-random");
-  const btnAllStars = document.getElementById("btn-all-stars");
-  const btn5Stars = document.getElementById("btn-5-stars");
+  var btnRecent = document.getElementById("btn-recent");
+  var btnRandom = document.getElementById("btn-random");
+  var btnAllStars = document.getElementById("btn-all-stars");
+  var btn5Stars = document.getElementById("btn-5-stars");
 
   if (btnRecent && btnRandom) {
-    btnRecent.addEventListener("click", function() {
+    btnRecent.addEventListener("click", function () {
       currentMode = "recent";
       btnRecent.classList.add("active");
       btnRandom.classList.remove("active");
       renderBooks();
     });
-    btnRandom.addEventListener("click", function() {
+    btnRandom.addEventListener("click", function () {
       currentMode = "random";
       btnRandom.classList.add("active");
       btnRecent.classList.remove("active");
@@ -164,13 +276,13 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
   if (btnAllStars && btn5Stars) {
-    btnAllStars.addEventListener("click", function() {
+    btnAllStars.addEventListener("click", function () {
       onlyFiveStars = false;
       btnAllStars.classList.add("active");
       btn5Stars.classList.remove("active");
       renderBooks();
     });
-    btn5Stars.addEventListener("click", function() {
+    btn5Stars.addEventListener("click", function () {
       onlyFiveStars = true;
       btn5Stars.classList.add("active");
       btnAllStars.classList.remove("active");
@@ -180,7 +292,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
   renderBooks();
 });
-</script> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Valerio Rizzi. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>. Last updated: December 01, 2026. </div> </footer> <script>
+</script> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Valerio Rizzi. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Photos from <a href="https://unsplash.com" target="_blank" rel="external nofollow noopener">Unsplash</a>. Last updated: December 02, 2026. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
