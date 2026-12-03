@@ -1,8 +1,6 @@
 name: Fetch Goodreads Bookshelf
 
 on:
-  schedule:
-    - cron: '0 6 * * *'  # Automatically runs daily at 06:00 UTC
   workflow_dispatch:      # Allows manual triggers anytime
 
 permissions:
